@@ -1,7 +1,9 @@
-import 'package:flutter/material.dart';
+// ignore_for_file: avoid_unnecessary_containers
+
+import "package:flutter/material.dart";
 
 void main() {
-  runApp(const MyApp());
+  runApp(MyApp());
 }
 
 class MyApp extends StatelessWidget {
@@ -10,103 +12,70 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter ToDo App',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
-      home: const MyHomePage(),
-    );
-  }
-}
-
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key});
-
-  @override
-  // ignore: library_private_types_in_public_api
-  _MyHomePageState createState() => _MyHomePageState();
-}
-
-class _MyHomePageState extends State<MyHomePage> {
-  final TextEditingController _controller = TextEditingController();
-  final List<TodoItem> _todos = [];
-
-  void _addTodo() {
-    if (_controller.text.isEmpty) return;
-
-    setState(() {
-      _todos.add(TodoItem(task: _controller.text, isDone: false));
-      _controller.clear();
-    });
-  }
-
-  void _toggleTodoStatus(int index) {
-    setState(() {
-      _todos[index].isDone = !_todos[index].isDone;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Flutter ToDo App')),
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: <Widget>[
-            Expanded(
-              child: ListView.builder(
-                itemCount: _todos.length,
-                itemBuilder: (context, index) {
-                  return ListTile(
-                    title: Text(
-                      _todos[index].task,
-                      style: TextStyle(
-                        decoration: _todos[index].isDone
-                            ? TextDecoration.lineThrough
-                            : null,
-                      ),
-                    ),
-                    trailing: Checkbox(
-                      value: _todos[index].isDone,
-                      onChanged: (bool? value) {
-                        _toggleTodoStatus(index);
-                      },
-                    ),
-                  );
-                },
-              ),
-            ),
-            const SizedBox(height: 8),
+      home: Scaffold(
+        appBar: AppBar(
+          title: Text("My First App"),
+          backgroundColor: Colors.blueGrey,
+          centerTitle: true,
+        ),
+        body: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceAround,
+          children: [
             Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Expanded(
-                  child: TextField(
-                    controller: _controller,
-                    decoration: const InputDecoration(
-                      hintText: 'Zadejte úkol...',
-                      border: OutlineInputBorder(),
-                    ),
-                    onSubmitted: (_) => _addTodo(),
-                  ),
+                const Text(
+                  "Body",
+                  style: TextStyle(fontSize: 24, color: Colors.red),
                 ),
-                const SizedBox(width: 8),
-                ElevatedButton(
-                  onPressed: _addTodo,
-                  child: const Icon(Icons.add),
+                const Text(
+                  "Body",
+                  style: TextStyle(fontSize: 24, color: Colors.red),
+                ),
+                const Text(
+                  "Body",
+                  style: TextStyle(fontSize: 24, color: Colors.red),
+                ),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  "Body",
+                  style: TextStyle(fontSize: 24, color: Colors.red),
+                ),
+                const Text(
+                  "Body",
+                  style: TextStyle(fontSize: 24, color: Colors.red),
+                ),
+                const Text(
+                  "Body",
+                  style: TextStyle(fontSize: 24, color: Colors.red),
+                ),
+              ],
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  "Body",
+                  style: TextStyle(fontSize: 24, color: Colors.red),
+                ),
+                const Text(
+                  "Body",
+                  style: TextStyle(fontSize: 24, color: Colors.red),
+                ),
+                const Text(
+                  "Body",
+                  style: TextStyle(fontSize: 24, color: Colors.red),
                 ),
               ],
             ),
           ],
         ),
       ),
+      debugShowCheckedModeBanner: false,
     );
   }
-}
-
-class TodoItem {
-  String task;
-  bool isDone;
-
-  TodoItem({required this.task, this.isDone = false});
 }
